@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph ClientEdge["Global Client Traffic"]
+        Clients["Clients and Resolvers"]
+    end
+
+    subgraph SteeringPlane["Validation and Compilation"]
+        Routes["routes/*.yaml"]
+        CLI["glbctl.cli"]
+        Chain["SteeringAuditChain"]
+        Routes --> CLI
+        CLI --> Chain
+    end
+
+    subgraph CloudTargets["Multicloud Steering Targets"]
+        AWS["aws-global-accelerator"]
+        Azure["azure-traffic-manager"]
+        GCP["gcp-cloud-dns-glb"]
+        Gen["generated/*/*.tfvars.json"]
+        CLI --> Gen
+        Gen --> AWS
+        Gen --> Azure
+        Gen --> GCP
+    end
+
+    Clients -->|"Anycast / DNS Steering"| AWS
+    Clients -->|"Weighted / Failover DNS"| Azure
+    Clients -->|"Geo / Latency Routing"| GCP

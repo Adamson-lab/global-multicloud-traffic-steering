@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glbctl"
+version = "0.1.0"
+description = "Global multicloud load balancing and traffic steering validator, policy check helper, and deterministic compiler"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+glbctl = "glbctl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

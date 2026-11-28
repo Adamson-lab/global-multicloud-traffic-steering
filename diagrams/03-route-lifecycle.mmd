@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Validated: validate_route() passes
+    Draft --> Rejected: schema or range check fails
+    Validated --> Compiled: compile_routes() writes tfvars.json
+    Compiled --> Verified: SteeringAuditChain.verify() ok
+    Rejected --> [*]
+    Verified --> [*]

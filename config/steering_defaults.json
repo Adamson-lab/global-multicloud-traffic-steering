@@ -1,0 +1,8 @@
+{
+  "default_ttl_seconds": 30,
+  "max_weight_total": 100,
+  "min_weight_per_pool": 1,
+  "allowed_providers": ["aws-global-accelerator", "azure-traffic-manager", "gcp-cloud-dns-glb"],
+  "allowed_routing_policies": ["latency-rtt", "weighted-failover", "geo-proximity"],
+  "failover_health_threshold": 2
+}

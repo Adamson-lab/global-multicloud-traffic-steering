@@ -1,0 +1,7 @@
+route_id: rt-api-aws-01
+hostname: api.edge.example.net
+provider: aws-global-accelerator
+routing_policy: latency-rtt
+weight: 50
+ttl_seconds: 30
+owner_team: edge-traffic-aws

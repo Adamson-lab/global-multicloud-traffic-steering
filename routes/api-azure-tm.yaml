@@ -1,0 +1,7 @@
+route_id: rt-api-az-02
+hostname: api.edge.example.net
+provider: azure-traffic-manager
+routing_policy: weighted-failover
+weight: 30
+ttl_seconds: 30
+owner_team: edge-traffic-azure

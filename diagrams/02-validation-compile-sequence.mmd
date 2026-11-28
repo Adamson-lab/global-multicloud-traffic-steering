@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Dev as Operator or CI
+    participant CLI as glbctl.cli
+    participant Chain as SteeringAuditChain
+    participant Gen as generated/*.tfvars.json
+
+    Dev->>CLI: validate routes/*.yaml
+    alt Invalid field or weight/TTL out of range
+        CLI-->>Dev: exit 1 with field error
+    else Valid route manifest
+        CLI->>Gen: write sorted tfvars.json
+        CLI->>Chain: append(compiled_route)
+        Chain-->>CLI: verified record_hash
+        CLI-->>Dev: exit 0 with compilation summary
+    end

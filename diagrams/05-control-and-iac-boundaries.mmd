@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph ControlBoundary["Repository Control Plane"]
+        Cfg["config/steering_defaults.json"]
+        Schema["schema/traffic_route.schema.json"]
+        Doc["scripts/doctor.py"]
+        Policy["policies/traffic_steering.rego"]
+    end
+
+    subgraph IaCBoundary["Terraform Modules and Stack"]
+        PoolMod["infra/modules/health-weighted-pool"]
+        GeoMod["infra/modules/geo-latency-routing"]
+        Stack["infra/stacks/global-steering"]
+        PoolMod --> Stack
+        GeoMod --> Stack
+    end
+
+    Doc --> Cfg
+    Doc --> Schema
+    Policy -.->|"Policy rule reference"| PoolMod

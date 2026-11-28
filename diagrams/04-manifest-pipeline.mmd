@@ -1,0 +1,6 @@
+flowchart LR
+    Yaml["routes/*.yaml"] --> Parser["parse_route_yaml"]
+    Parser --> Validator["validate_route"]
+    Validator --> Compiler["compile_routes"]
+    Compiler --> Tfvars["generated/*/*.tfvars.json"]
+    Compiler --> Hasher["SteeringAuditChain"]

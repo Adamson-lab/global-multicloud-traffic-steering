@@ -1,0 +1,7 @@
+route_id: rt-api-gcp-03
+hostname: api.edge.example.net
+provider: gcp-cloud-dns-glb
+routing_policy: geo-proximity
+weight: 20
+ttl_seconds: 30
+owner_team: edge-traffic-gcp
